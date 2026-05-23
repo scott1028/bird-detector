@@ -1,0 +1,29 @@
+node_modules/
+dist/
+coverage/
+
+# Runtime output
+logs/
+detections/
+test-output/
+*.log
+
+# Local test footage that isn't a committed fixture
+test-videos/
+
+# Model artifacts (re-exported via scripts/download-model.sh)
+models/*.onnx
+models/*.pt
+
+# Python venv used only by scripts/download-model.sh
+.venv-export/
+
+# Misc
+.DS_Store
+.env
+.env.local
+
+# Other package managers (project uses npm)
+pnpm-lock.yaml
+pnpm-workspace.yaml
+yarn.lock

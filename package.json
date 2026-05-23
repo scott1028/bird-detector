@@ -1,0 +1,35 @@
+{
+  "name": "bird-detector",
+  "version": "0.1.0",
+  "description": "Camera-based bird detection running on Raspberry Pi 5",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "dev:ascii": "RENDER_MODE=ascii ASCII_WIDTH=96 ASCII_HEIGHT=32 ASCII_FPS=4 npm run dev",
+    "dev:usb:ascii": "RENDER_MODE=ascii CAMERA=usb DEVICE=/dev/video0 WIDTH=1920 HEIGHT=1080 FPS=5 npm run dev",
+    "dev:usb:ascii:realtime": "LOW_LATENCY=1 RENDER_MODE=ascii CAMERA=usb DEVICE=/dev/video0 WIDTH=1920 HEIGHT=1080 FPS=2 ASCII_WIDTH=80 ASCII_HEIGHT=24 ASCII_FPS=2 npm run dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\""
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.19.2",
+    "pino": "^9.5.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
+    "eslint": "^9.15.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  }
+}
